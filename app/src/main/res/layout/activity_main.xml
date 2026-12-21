@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    android:orientation="vertical">
+    android:fitsSystemWindows="true">
 
     <FrameLayout
+        android:id="@+id/pages_host"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:paddingTop="20dp">
+        android:layout_height="match_parent"
+        android:paddingTop="20dp"
+        android:paddingBottom="96dp"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:id="@+id/page_patches"
@@ -295,11 +296,34 @@
         </LinearLayout>
     </FrameLayout>
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/tabs"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/bar"
-        app:labelVisibilityMode="labeled"
-        app:menu="@menu/tabs" />
-</LinearLayout>
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="14dp">
+
+        <com.example.liquidglass.LiquidGlassView
+            android:id="@+id/nav_glass"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cornerRadius="28dp"
+            app:glassMaterial="regular"
+            app:refractionHeight="10dp"
+            app:bevelWidth="18dp"
+            app:dispersionStrength="0.08"
+            app:sensorHighlight="true"
+            app:adaptiveTint="true"
+            app:glassTint="#332A3142" />
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/tabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            app:elevation="0dp"
+            app:itemActiveIndicatorStyle="@null"
+            app:labelVisibilityMode="labeled"
+            app:menu="@menu/tabs" />
+    </FrameLayout>
+</FrameLayout>
