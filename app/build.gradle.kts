@@ -124,4 +124,5 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.recyclerview)
     implementation(libs.material)
+    implementation("com.github.QWEA0:liquidglass:v2.0.11")
 }
