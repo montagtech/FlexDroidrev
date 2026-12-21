@@ -34,6 +34,17 @@ abstract class BaseListActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_list)
         setSupportActionBar(findViewById<MaterialToolbar>(R.id.toolbar))
+        // Liquid Glass (optional): top bar / info card when present in layout.
+        runCatching {
+            val glass = findViewById<com.example.liquidglass.LiquidGlassView>(R.id.toolbar_glass)
+            glass.backdropSource = findViewById(android.R.id.content)
+            glass.enableDynamicBackground = true
+        }
+        runCatching {
+            val infoGlass = findViewById<com.example.liquidglass.LiquidGlassView>(R.id.info_glass)
+            infoGlass.backdropSource = findViewById(android.R.id.content)
+            infoGlass.enableDynamicBackground = true
+        }
         supportActionBar?.setDisplayHomeAsUpEnabled(showBack)
 
         header = findViewById(R.id.header)

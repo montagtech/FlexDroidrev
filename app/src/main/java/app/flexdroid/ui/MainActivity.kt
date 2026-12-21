@@ -322,6 +322,11 @@ class MainActivity : AppCompatActivity() {
         )
         savedInstanceState?.getInt(STATE_DASH, DashPanel.UPDATES)?.let { dash.select(it) }
 
+        // Liquid glass nav bar: sample the page content behind the floating bar.
+        findViewById<com.example.liquidglass.LiquidGlassView>(R.id.nav_glass).apply {
+            backdropSource = findViewById(R.id.pages_host)
+            enableDynamicBackground = true
+        }
         findViewById<BottomNavigationView>(R.id.tabs).setOnItemSelectedListener { item ->
             showTab(item.itemId)
             true
