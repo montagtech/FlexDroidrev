@@ -9,9 +9,7 @@
         android:id="@+id/pages_host"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:paddingTop="20dp"
-        android:paddingBottom="96dp"
-        android:clipToPadding="false">
+        android:paddingTop="20dp">
 
         <LinearLayout
             android:id="@+id/page_patches"
@@ -296,34 +294,20 @@
         </LinearLayout>
     </FrameLayout>
 
-    <FrameLayout
+    <com.example.liquidglass.LiquidGlassTabBar
+        android:id="@+id/tabs"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="14dp">
-
-        <com.example.liquidglass.LiquidGlassView
-            android:id="@+id/nav_glass"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:cornerRadius="28dp"
-            app:glassMaterial="regular"
-            app:refractionHeight="10dp"
-            app:bevelWidth="18dp"
-            app:dispersionStrength="0.08"
-            app:sensorHighlight="true"
-            app:adaptiveTint="true"
-            app:glassTint="#332A3142" />
-
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/tabs"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@android:color/transparent"
-            app:elevation="0dp"
-            app:itemActiveIndicatorStyle="@null"
-            app:labelVisibilityMode="labeled"
-            app:menu="@menu/tabs" />
-    </FrameLayout>
+        android:layout_marginBottom="14dp"
+        app:glassTabEntries="@array/home_tabs"
+        app:cornerRadius="28dp"
+        app:glassMaterial="regular"
+        app:refractionHeight="8dp"
+        app:bevelWidth="14dp"
+        app:dispersionStrength="0.05"
+        app:sensorHighlight="false"
+        app:adaptiveTint="true"
+        app:glassTint="#1AFFFFFF" />
 </FrameLayout>
